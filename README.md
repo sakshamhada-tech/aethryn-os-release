@@ -75,6 +75,20 @@ All results open together in one Finder window.
 
 *Spotify must already be open (even just paused) on a device before playback commands will work.*
 
+### Spotify setup (required before Spotify commands will work)
+
+Spotify integration needs your own free developer credentials — Aethryn OS doesn't ship with any embedded API keys, so each user connects their own Spotify account.
+
+1. Create a free app at [developer.spotify.com/dashboard](https://developer.spotify.com/dashboard)
+2. Add this exact Redirect URI to the app's settings: `http://127.0.0.1:8888/callback`
+3. In the **same folder as the AethrynOS binary**, create a file named `.env` containing:
+   ```
+   SPOTIFY_CLIENT_ID=your_client_id_here
+   SPOTIFY_CLIENT_SECRET=your_client_secret_here
+   SPOTIFY_REDIRECT_URI=http://127.0.0.1:8888/callback
+   ```
+4. The first time you run a Spotify command, a browser window opens for you to log in and authorize the app — this only happens once.
+
 ### System controls
 
 | Say | Result |
